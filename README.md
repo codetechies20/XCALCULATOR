@@ -1,16 +1,38 @@
-# React + Vite
+# React Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A compact, responsive calculator with button-driven arithmetic input and
+operator precedence.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Vite serves the app at `http://localhost:3000`, matching the Crio assessment
+URL.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Implementation and logic
 
-## Expanding the ESLint configuration
+- `src/App.jsx` keeps the expression and result in React state. The display is
+  a single read-only text input, the result is shown in one `<div>`, and the
+  16 calculator controls are native `<button>` elements.
+- The `C` button clears both the expression and result. Any digit or operator
+  appends to the expression and clears an old result.
+- `=` evaluates expressions with a small recursive-descent parser instead of
+  JavaScript `eval`. Multiplication and division are evaluated before addition
+  and subtraction, and unary signs are supported.
+- Invalid or empty expressions display `Error`. JavaScript numeric arithmetic
+  naturally displays `Infinity` for division by zero and `NaN` for `0/0`.
+- `src/App.css` styles the calculator to match the supplied button grid and
+  adapts the grid for narrow screens.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Validation
+
+Run `npm run lint` and `npm run build`. The Crio assessment can be run with
+`./run_assessment.sh` when the assessment script and its `assessment` folder
+are available in the project.
+
+After deployment, create `submit.txt` in this project folder with only the
+deployed URL on its single line, then run the provided assessment script.
